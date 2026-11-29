@@ -8,13 +8,20 @@ int main() {
 
     while(1) {
         printf("minishell> ");
-        fgets(line, MAX, stdin);
-
-        if (strcmp(line, "exit\n") == 0) {
+        fflush(stdout); //Ensure prompts are displayed immediately
+        
+        if (fgets(line, MAX, stdin) == NULL) {
             printf("Bye!\n");
             break;
         }
 
-        printf("You entered: %s", line);
+        line[strcspn(line, "\r\n")] = '\0'; // Remove newline character
+
+        if (strcmp(line, "exit") == 0) {
+            printf("Bye!\n");
+            break;
+        }
+
+        printf("You entered: %s\n", line);
     }
 }
