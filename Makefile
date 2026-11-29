@@ -2,7 +2,7 @@ CC      := gcc
 CFLAGS  := -Wall -Wextra -Werror -g -Iincludes
 TARGETS := minishell.exe
 
-SRCS    := sources/main.c sources/tokenize.c
+SRCS    := sources/main.c sources/tokenize.c sources/executor.c
 OBJS     := $(SRCS:.c=.o)
 
 all: $(TARGETS)

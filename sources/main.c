@@ -1,9 +1,8 @@
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
-#include <unistd.h>
-#include <sys/wait.h>
+
 #include "tokenize.h"
+#include "executor.h"
 
 #define MAX_LINE 1024
 #define MAX_ARGV 64
@@ -36,25 +35,7 @@ int main() {
 
 
         // 3. Fork and execute the command
-        pid_t pid = fork();
-
-        if (pid == 0) {
-            execvp(argv[0], argv);
-
-            // If execvp returns, it must have failed => these line below will be executed:
-            perror("execvp");
-            exit(1);
-        }
-        else if (pid > 0) {
-            int status;
-            if (waitpid(pid, &status, 0) == -1) {
-                perror("waitpid");
-                return 1;
-            }
-        }
-        else {
-            perror("fork");
-        }
+        fork_and_execute(argv);
     }
 
     return 0;
