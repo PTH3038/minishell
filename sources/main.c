@@ -1,5 +1,8 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
+#include <unistd.h>
+#include <sys/wait.h>
 #include "tokenize.h"
 
 #define MAX_LINE 1024
@@ -26,12 +29,30 @@ int main() {
             break;
         }
 
-        argc = tokenize(line, argv);
 
-        for (int i = 0; i < argc; i ++) {
-            printf("argv[%d]: \"%s\"\n", i, argv[i]);
+        argc = tokenize(line, argv);
+        if (argc == 0) continue; // No command entered, prompt again
+
+
+        //fork and execute the command
+        pid_t pid = fork();
+
+        if (pid == 0) {
+            execvp(argv[0], argv);
+
+            // If execvp returns, it must have failed => run into an error:
+            perror("execvp");
+            exit(1);
         }
-        printf("argv[%d]: NULL\n", argc);
+        else if (pid > 0) {
+            int status;
+            waitpid(pid, &status, 0);
+
+            perror("waitpid");
+        }
+        else {
+            perror("fork");
+        }
     }
 
     return 0;
