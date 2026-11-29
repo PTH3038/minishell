@@ -14,6 +14,7 @@ int main() {
     int argc;
 
     while(1) {
+        // 1. Display prompt and read input
         printf("minishell> ");
         fflush(stdout); //Ensure prompts are displayed immediately
         
@@ -29,26 +30,27 @@ int main() {
             break;
         }
 
-
+        // 2. Tokenize the input line into arguments
         argc = tokenize(line, argv);
         if (argc == 0) continue; // No command entered, prompt again
 
 
-        //fork and execute the command
+        // 3. Fork and execute the command
         pid_t pid = fork();
 
         if (pid == 0) {
             execvp(argv[0], argv);
 
-            // If execvp returns, it must have failed => run into an error:
+            // If execvp returns, it must have failed => these line below will be executed:
             perror("execvp");
             exit(1);
         }
         else if (pid > 0) {
             int status;
-            waitpid(pid, &status, 0);
-
-            perror("waitpid");
+            if (waitpid(pid, &status, 0) == -1) {
+                perror("waitpid");
+                return 1;
+            }
         }
         else {
             perror("fork");
