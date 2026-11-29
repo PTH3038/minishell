@@ -1,8 +1,8 @@
 CC      := gcc
-CFLAGS  := -Wall -Wextra -Werror -g -Iinclude
+CFLAGS  := -Wall -Wextra -Werror -g -Iincludes
 TARGETS := minishell.exe
 
-SRCS    := srcs/main.c
+SRCS    := sources/main.c sources/tokenize.c
 OBJS     := $(SRCS:.c=.o)
 
 all: $(TARGETS)
@@ -15,3 +15,5 @@ $(TARGETS): $(OBJS)
 
 clean:
 	rm -f $(OBJS) $(TARGETS)
+
+.PHONY: all clean
